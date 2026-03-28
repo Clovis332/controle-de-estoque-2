@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+
+<style>
+body {
+    background: #000;
+    color: #dbb10d;
+    font-family: Arial;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.box {
+    background: #111;
+    padding: 30px;
+    border-radius: 10px;
+    width: 300px;
+}
+
+h2 {
+    text-align: center;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: none;
+    background: #222;
+    color: #fff;
+}
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+.entrar {
+    background: #dbb10d;
+}
+
+.cancelar {
+    background: red;
+    color: white;
+}
+
+footer{
+    margin-top: auto;
+    position: inherit;
+    text-align: center;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font: 12;
+    color: #dbb10d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Projeto Integrador III</h2>
+
+    <input type="text" id="email" placeholder="email">
+    <input type="password" id="senha" placeholder="Senha">
+
+    <div class="options">
+        <label><input type="checkbox"> Lembrar</label>
+        <a href="cadastro.html" style="color:#dbb10d;">Esqueceu?</a>
+    </div>
+
+    <button class="entrar" onclick="login()">Entrar</button>
+
+    <p id="erro" style="color:red;"></p>
+
+    <footer>
+    <p>© 2026 - Todos os direitos reservados</p>
+</footer>
+</div>
+
+<script>
+function login(){
+    let user = document.getElementById("email").value;
+    let pass = document.getElementById("senha").value;
+
+    if(user === "admin" && pass === "1234"){
+        window.location.href = "produto.html";
+    } else {
+        document.getElementById("erro").innerText = "Login inválido!";
+    }
+}
+
+function cancelar(){
+    document.getElementById("email").value = "";
+   
+}
+</script>
+
+</body>
+</html>
